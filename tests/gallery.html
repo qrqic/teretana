@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<title>Galerija animacija</title>
+<style>
+  body { background: #0B0D17; color: #8A8FA8; font: 12px system-ui; margin: 10px; }
+  .g { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .c { background: #161A2B; border-radius: 8px; padding: 4px; }
+  .c svg { width: 100%; display: block; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; }
+</style>
+</head>
+<body>
+<div class="g" id="g"></div>
+<script type="module">
+  import { PATTERNS } from '../js/anim/patterns.js';
+  import { renderPose, VIEW } from '../js/anim/figure.js';
+  const filter = new URLSearchParams(location.search).get('only');
+  const keys = Object.keys(PATTERNS).filter((k) => !filter || filter.split(',').includes(k));
+  const g = document.getElementById('g');
+  for (const k of keys) {
+    const p = PATTERNS[k];
+    const a = p.frames[0];
+    const b = p.frames[Math.min(1, p.frames.length - 1)];
+    const c = document.createElement('div');
+    c.className = 'c';
+    c.innerHTML = `<div>${k}</div><div class="row"><svg viewBox="${VIEW.box}">${renderPose(a, p.props)}</svg><svg viewBox="${VIEW.box}">${renderPose(b, p.props)}</svg></div>`;
+    g.appendChild(c);
+  }
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
