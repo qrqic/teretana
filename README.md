@@ -6,7 +6,8 @@ Aplikacija za praćenje treninga u teretani: plan po danima, upis serija, napred
 
 - **Kod:** GitHub (`qrqic/teretana`)
 - **Hosting:** Vercel, automatska objava na svaki push na `main`
-- **Baza i prijava:** Supabase (Postgres)
+- **Baza i prijava:** Supabase (Postgres), projekt `frwxlpbgbuzauidysyse`, regija Frankfurt
+- **Varijable okruženja:** vidi `.env.example` (iste dvije postavljene su i na Vercelu)
 
 ## Status
 
