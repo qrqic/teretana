@@ -75,6 +75,9 @@ export const EXERCISES = {
   incline_db_fly: { name: 'Razvlačenje bučicama na kosoj klupi (fly)', muscles: ['prsa'], load: 'kg', anim: 'fly', note: 'Laktovi blago savijeni, puno istezanje.' },
   cable_pullover: { name: 'Pullover na sajli ravnim rukama', muscles: ['leda'], load: 'kg', anim: 'pullover', note: 'Osjeti široki leđni.' },
 
+  // Full body
+  leg_press: { name: 'Leg press', muscles: ['kvadriceps', 'gluteusi'], load: 'kg', anim: 'leg_press', note: 'Leđa čvrsto uz naslon, ne spuštaj toliko da se zdjelica odigne.' },
+
   // Subota
   arnold_press: { name: 'Arnold potisak sjedeći', muscles: ['ramena', 'triceps'], load: 'kg', anim: 'overhead_press', note: 'Rotiraj dlanove dok podižeš.' },
   cable_lateral: { name: 'Odručenje na sajli jednom rukom', muscles: ['ramena'], load: 'kg', side: 'ruci', anim: 'lateral_raise', note: 'Sajla ide iza tijela.' },

@@ -118,3 +118,15 @@ test('mreža mjeseca i raspon mjeseca', () => {
   assert.ok(g.flat().includes('2026-12-31'));
   assert.deepEqual(monthRange('2026-12-15'), { from: '2026-12-01', to: '2026-12-31' });
 });
+
+test('Full body: kratki trening s više ponavljanja, može se odabrati', () => {
+  assert.ok(DAY_KEYS.includes('full'));
+  assert.equal(scheduledDayKey('2026-12-12'), 'sub'); // full nije u rasporedu
+  const w = buildWorkout('full', '2026-12-12');
+  assert.equal(w.plannedSets, 26);
+  assert.ok(w.exercises.every((e) => e.repsMin >= 12));
+  assert.equal(w.core.rounds, 2);
+  assert.equal(w.knee, null);
+  assert.ok(w.estMinutes >= 40 && w.estMinutes <= 65, `${w.estMinutes} min`);
+  assert.equal(buildWorkout('full', '2026-12-29').plannedSets, 16); // lakši tjedan
+});

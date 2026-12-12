@@ -157,6 +157,37 @@ async def main():
         await pg.wait_for_selector('.sheet svg')
         await shot(pg, '18-info')
 
+        # 8. Full body preko "Promijeni trening"
+        await pg.goto(BASE + '?demo=1&today=2026-12-12#/danas')
+        await pg.wait_for_selector('.card-hero')
+        if await pg.query_selector('#discard'):
+            await pg.click('#discard')
+        await pg.wait_for_selector('#change')
+        await pg.click('#change')
+        await pg.wait_for_selector('[data-k="full"]')
+        await shot(pg, '19-odabir')
+        await pg.click('[data-k="full"]')
+        await pg.wait_for_selector('.check-row')
+        await pg.click('#next')
+        await pg.wait_for_selector('#done')
+        await shot(pg, '20-full-leg-press')
+        assert 'Leg press' in await pg.inner_text('.ex-name')
+        for _ in range(60):
+            if await pg.query_selector('#finish'):
+                break
+            if await pg.query_selector('#done'):
+                if await pg.query_selector('#kg') and not await pg.input_value('#kg'):
+                    await pg.fill('#kg', '20')
+                await pg.click('#done')
+            elif await pg.query_selector('#next'):
+                await pg.click('#next')
+            await pg.wait_for_timeout(100)
+        assert await pg.query_selector('#finish')
+        await shot(pg, '21-full-kraj')
+        await pg.click('#finish')
+        await pg.wait_for_selector('text=Full body')
+        await shot(pg, '22-full-gotovo')
+
         await b.close()
 
 

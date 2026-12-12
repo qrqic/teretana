@@ -48,6 +48,21 @@ export const BLOK_K = [
   ['m_side_split', '60 s'],
 ];
 
+// Skraćeni blokovi za kratke treninge (Full body).
+export const WARMUP_SHORT = [
+  ['w_bike', '3 min'],
+  ['w_leg_swings', '10 + 10 po nozi'],
+  ['w_wgs', '5 po strani'],
+  ['w_band_circles', '10'],
+];
+
+export const BLOK_K_SHORT = [
+  ['m_9090', '45 s po strani'],
+  ['m_couch', '45 s po strani'],
+  ['m_seated_gm', '1 × 10'],
+  ['m_side_split', '45 s'],
+];
+
 // Redoslijed u tjednu: indeks 0 = ponedjeljak ... 6 = nedjelja (odmor).
 export const WEEK = ['pon', 'uto', 'sri', 'cet', 'pet', 'sub', null];
 
@@ -183,5 +198,29 @@ export const DAYS = {
     core: [['c_hanging_knee_rot', '10'], ['c_side_plank_hip', '10 po strani'], ['c_hollow', '25 s']],
     mobility: [['m_pnf', '3 puta po strani']],
     longMobility: true,
+  },
+  // Nije u rasporedu: biraš ga kad želiš ("Promijeni trening").
+  full: {
+    name: 'Po izboru',
+    short: 'Full body',
+    mini: 'Full',
+    title: 'Full body: cijelo tijelo, više ponavljanja',
+    upper: false,
+    knee: false,
+    compact: true,
+    exercises: [
+      { id: 'leg_press', sets: 3, reps: [15, 15], rest: 60, group: 'A' },
+      { id: 'lat_pulldown_wide', sets: 3, reps: [12, 15], rest: 60, group: 'A' },
+      { id: 'flat_db_press', sets: 3, reps: [12, 15], rest: 60, group: 'B' },
+      { id: 'seated_cable_row', sets: 3, reps: [12, 15], rest: 60, group: 'B' },
+      { id: 'leg_curl', sets: 3, reps: [15, 15], rest: 45, group: 'C' },
+      { id: 'lateral_raise', sets: 3, reps: [15, 15], rest: 45, group: 'C' },
+      { id: 'adductor_machine', sets: 2, reps: [15, 15], rest: 45, group: 'D' },
+      { id: 'face_pull', sets: 2, reps: [15, 15], rest: 45, group: 'D' },
+      { id: 'hammer_curl', sets: 2, reps: [15, 15], rest: 45, group: 'E' },
+      { id: 'tricep_rope', sets: 2, reps: [15, 15], rest: 45, group: 'E' },
+    ],
+    core: [['c_plank', '30 s'], ['c_dead_bug', '8 po strani']],
+    mobility: [],
   },
 };

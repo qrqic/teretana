@@ -110,6 +110,15 @@ export const PATTERNS = {
     mode: 'pingpong', props: [{ t: 'bench', x: 96, y: 128, w: 48 }],
   },
 
+  leg_press: {
+    frames: [
+      { tor: -60, n: [60, 20], f: [56, 16], nl: [175, 86, 176], fl: [172, 84, 174], apt: 'hip', ax: 104, ay: 142 },
+      { tor: -60, n: [60, 20], f: [56, 16], nl: [135, 135, 225], fl: [133, 133, 223], apt: 'hip', ax: 104, ay: 142 },
+    ],
+    mode: 'pingpong', dur: 1000,
+    props: [{ t: 'line', x1: 108, y1: 150, x2: 54, y2: 120, w: 9 }, { t: 'line', x1: 106, y1: 152, x2: 112, y2: 180, w: 6 }, { t: 'plate', at: 'na', r: 10 }],
+  },
+
   // Skokovi
   box_jump: {
     frames: [

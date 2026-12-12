@@ -1,8 +1,9 @@
-import { PROGRAM, DAYS, WEEK, WARMUP, WARMUP_UPPER, KNEE_BLOCK, BLOK_K } from '../data/plan.js';
+import { PROGRAM, DAYS, WEEK, WARMUP, WARMUP_UPPER, WARMUP_SHORT, KNEE_BLOCK, BLOK_K, BLOK_K_SHORT } from '../data/plan.js';
 import { EXERCISES, ITEMS } from '../data/exercises.js';
 import { daysBetween, weekdayIndex } from './dates.js';
 
-export const DAY_KEYS = WEEK.filter(Boolean);
+// Dani iz rasporeda, pa dani koje biraš sam (npr. Full body).
+export const DAY_KEYS = [...WEEK.filter(Boolean), ...Object.keys(DAYS).filter((k) => !WEEK.includes(k))];
 
 // Faza, tjedan i oznaka za datum. null izvan programa.
 export function programInfo(date) {
@@ -124,15 +125,16 @@ export function buildWorkout(dayKey, date) {
     exercises.push(resolved);
   }
 
-  const warmup = [...WARMUP, ...(day.upper ? WARMUP_UPPER : [])].map(item);
+  const warmup = (day.compact ? WARMUP_SHORT : [...WARMUP, ...(day.upper ? WARMUP_UPPER : [])]).map(item);
   const knee = day.knee ? KNEE_BLOCK.map(item) : null;
-  const rounds = coreRounds(info.progWeek);
+  const rounds = day.compact ? 2 : coreRounds(info.progWeek);
   const core = { rounds, items: day.core.map(item) };
-  const mobility = [...BLOK_K, ...day.mobility].map(item);
+  const mobility = [...(day.compact ? BLOK_K_SHORT : BLOK_K), ...day.mobility].map(item);
   const plannedSets = exercises.reduce((n, e) => n + e.sets, 0);
 
   const workSec = exercises.reduce((n, e) => n + e.sets * ((e.kind === 'time' ? e.sec : 40) + (e.group ? e.rest / 2 : e.rest)), 0);
-  const estMinutes = Math.round(workSec / 60 + 10 + (knee ? 10 : 0) + 12 + (day.longMobility ? 18 : 12));
+  const extraMin = day.compact ? 5 + 5 + 6 : 10 + (knee ? 10 : 0) + 12 + (day.longMobility ? 18 : 12);
+  const estMinutes = Math.round(workSec / 60 + extraMin);
 
   return {
     dayKey,
